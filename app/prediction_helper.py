@@ -1,10 +1,15 @@
 import pandas as pd
 from joblib import load
 
-model_rest = load('artifacts/model_rest.joblib')
-model_young = load('artifacts/model_young.joblib')
-scaler_rest = load('artifacts/scaler_rest.joblib')
-scaler_young = load('artifacts/scaler_young.joblib')
+import os
+
+# Get the directory path of the current file
+base_dir = os.path.dirname(__file__)
+
+model_rest = load(os.path.join(base_dir, 'artifacts/model_rest.joblib'))
+model_young = load(os.path.join(base_dir, 'artifacts/model_young.joblib'))
+scaler_rest = load(os.path.join(base_dir, 'artifacts/scaler_rest.joblib'))
+scaler_young = load(os.path.join(base_dir, 'artifacts/scaler_young.joblib'))
 
 def calculate_normalized_risk_score(medicall_history):
     risk_score = {
